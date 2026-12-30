@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.mininator.cosmyx.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"EntityRenderStateMixin",
+		"EntityRendererMixin",
+		"ModelPartAccessor",
+		"CuboidAccessor",
+		"SkinOptionsScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
