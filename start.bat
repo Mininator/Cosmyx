@@ -1,1 +1,0 @@
-start C:\Users\samod\Desktop\Cosmyx\cosmyx-26.3\gradle-9.8.2\bin\gradle.bat build
