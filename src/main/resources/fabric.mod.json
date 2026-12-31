@@ -3,7 +3,7 @@
 	"id": "cosmyx",
 	"version": "${version}",
 	"name": "Cosmyx",
-	"description": "Importe tes propres cosmétiques (modèle Blockbench .bbmodel + texture) et affiche ceux des autres joueurs qui ont le mod.",
+	"description": "Create and wear your own cosmetic items: import a Blockbench model (.bbmodel) along with its texture, then equip it on your head, torso, arms, or legs—with or without animation.",
 	"authors": ["Mininator"],
 	"license": "All Rights Reserved",
 	"icon": "assets/cosmyx/icon.png",
