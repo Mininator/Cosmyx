@@ -3,7 +3,7 @@
 	"id": "cosmyx",
 	"version": "${version}",
 	"name": "Cosmyx",
-	"description": "Importe tes propres cosmétiques (modèle Blockbench .bbmodel + texture) et affiche ceux des autres joueurs qui ont le mod.",
+	"description": "Import your own cosmetics (Blockbench .bbmodel file + texture) and display those of other players who have the mod installed..",
 	"authors": ["Mininator"],
 	"license": "All Rights Reserved",
 	"icon": "assets/cosmyx/icon.png",
