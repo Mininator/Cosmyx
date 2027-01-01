@@ -83,6 +83,25 @@ public final class LocalCosmetics {
 	public record Info(byte[] icon, String description) {
 	}
 
+	/** Cherche un cosmetique (dossier ou .zip) dans root, sans tenir compte des majuscules ni des espaces en fin de nom. */
+	private static Path find(Path root, String name) throws IOException {
+		Path folder = root.resolve(name);
+		if (Files.isDirectory(folder)) return folder;
+		Path zip = root.resolve(name.toLowerCase().endsWith(".zip") ? name : name + ".zip");
+		if (Files.isRegularFile(zip)) return zip;
+		String want = name.strip();
+		if (want.toLowerCase().endsWith(".zip")) want = want.substring(0, want.length() - 4);
+		try (Stream<Path> s = Files.list(root)) {
+			for (Path p : (Iterable<Path>) s::iterator) {
+				String n = p.getFileName().toString();
+				boolean isZip = Files.isRegularFile(p) && n.toLowerCase().endsWith(".zip");
+				String base = isZip ? n.substring(0, n.length() - 4) : n;
+				if ((isZip || Files.isDirectory(p)) && base.strip().equalsIgnoreCase(want)) return p;
+			}
+		}
+		return null;
+	}
+
 	private static boolean isIconName(String n) {
 		n = n.toLowerCase();
 		return n.equals("icon.png") || n.equals("pack.png");
@@ -93,13 +112,10 @@ public final class LocalCosmetics {
 	/** Lit icon.png (ou pack.png) et description.txt d'un cosmetique ; jamais d'erreur, au pire aucune info. */
 	public static Info info(CosmeticSlot slot, String name) {
 		if (name == null || name.isBlank() || name.contains("/") || name.contains("\\") || name.contains("..")) return new Info(null, "");
-		String zipName = name.toLowerCase().endsWith(".zip") ? name : name + ".zip";
 		try {
 			for (Path root : roots(slot)) {
-				Path folder = root.resolve(name);
-				Path zip = root.resolve(zipName);
-				if (Files.isDirectory(folder)) return infoFolder(folder);
-				if (Files.isRegularFile(zip)) return infoZip(zip);
+				Path found = find(root, name);
+				if (found != null) return Files.isDirectory(found) ? infoFolder(found) : infoZip(found);
 			}
 		} catch (IOException | RuntimeException ignored) {
 			// pas d'icone : le menu mettra l'icone par defaut
@@ -148,12 +164,9 @@ public final class LocalCosmetics {
 		if (name == null || name.isBlank() || name.contains("/") || name.contains("\\") || name.contains("..")) {
 			throw new IOException(I18n.translate("cosmyx.error.name"));
 		}
-		String zipName = name.toLowerCase().endsWith(".zip") ? name : name + ".zip";
 		for (Path root : roots(slot)) {
-			Path folder = root.resolve(name);
-			Path zip = root.resolve(zipName);
-			if (Files.isDirectory(folder)) return loadFolder(folder);
-			if (Files.isRegularFile(zip)) return loadZip(zip);
+			Path found = find(root, name);
+			if (found != null) return Files.isDirectory(found) ? loadFolder(found) : loadZip(found);
 		}
 		throw new IOException(I18n.translate("cosmyx.error.not_found", dir(slot), name));
 	}
