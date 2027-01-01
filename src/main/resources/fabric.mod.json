@@ -1,24 +1,33 @@
 {
-	"schemaVersion": 1,
-	"id": "cosmyx",
-	"version": "${version}",
-	"name": "Cosmyx",
-	"description": "Create and wear your own cosmetic items: import a Blockbench model (.bbmodel) along with its texture, then equip it on your head, torso, arms, or legs—with or without animation.",
-	"authors": ["Mininator"],
-	"license": "All Rights Reserved",
-	"icon": "assets/cosmyx/icon.png",
-	"environment": "client",
-	"entrypoints": {
-		"client": ["com.mininator.cosmyx.CosmyxClient"],
-		"modmenu": ["com.mininator.cosmyx.CosmyxModMenu"]
-	},
-	"mixins": [
-		{ "config": "cosmyx.mixins.json", "environment": "client" }
-	],
-	"depends": {
-		"fabricloader": ">=0.18.1",
-		"minecraft": "~1.21.11",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "cosmyx",
+  "version": "${version}",
+  "name": "Cosmyx",
+  "description": "Create and wear your own cosmetic items: import a Blockbench model (.bbmodel) along with its texture, then equip it on your head, torso, arms, or legs—with or without animation.",
+  "authors": [
+    "Mininator"
+  ],
+  "license": "All Rights Reserved",
+  "icon": "assets/cosmyx/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.mininator.cosmyx.CosmyxClient"
+    ],
+    "modmenu": [
+      "com.mininator.cosmyx.CosmyxModMenu"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "cosmyx.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }
